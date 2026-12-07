@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern League Soccer</title>
+<meta name="description" content="Lantern League Soccer — a six-a-side night festival soccer game with AI teammates, goalkeepers, two halves and three difficulties.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage" aria-label="Lantern League Soccer game">
+  <canvas id="pitch" width="1280" height="720" tabindex="0"
+    aria-label="Soccer pitch. Move with W A S D or arrow keys, sprint with Shift, pass with Space, aim with the mouse and click to shoot, switch player with Q, pause with P, restart with R."></canvas>
+  <div class="toolbar" role="group" aria-label="Match controls">
+    <button type="button" id="btn-start">Kick off</button>
+    <button type="button" id="btn-pause">Pause</button>
+    <button type="button" id="btn-restart">Restart match</button>
+    <span class="toolbar-note">WASD / arrows move &middot; Shift sprint &middot; Space pass &middot; mouse aim + click shoot &middot; Q switch &middot; X tackle</span>
+  </div>
+  <p class="sr-only">
+    You coach and control the Ember Foxes against the Tide Herons in a two-half
+    six-a-side match. Score more goals before the clock reaches ninety minutes.
+  </p>
+  <noscript><p class="noscript">Lantern League Soccer needs JavaScript enabled to play.</p></noscript>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

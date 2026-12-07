@@ -1,0 +1,1 @@
+{"description":"Lantern League Soccer — a six-a-side night festival soccer game for the make.fun best soccer game bounty.","license":"MIT","name":"lantern-league-soccer","private":true,"scripts":{"hand-in":"node main.ts"},"type":"module","version":"1.0.0"}

@@ -1,0 +1,157 @@
+/* Lantern League Soccer — page shell.
+   The match itself is drawn on the canvas; this sheet only frames it,
+   keeps the 16:9 stage centred, and styles the small toolbar below. */
+
+:root {
+  color-scheme: dark;
+  --ink: #f6ecd8;
+  --ink-dim: #c9b896;
+  --night: #10182e;
+  --night-deep: #0a0f20;
+  --lantern: #ffb84d;
+  --lantern-soft: #ffd98a;
+  --ember: #e8542f;
+  --panel: rgba(16, 24, 46, 0.92);
+  --line: rgba(255, 217, 138, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 520px at 50% -12%, #2a3a6e 0%, transparent 62%),
+    radial-gradient(700px 380px at 8% 108%, rgba(232, 84, 47, 0.16) 0%, transparent 60%),
+    radial-gradient(700px 380px at 92% 108%, rgba(38, 166, 154, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.stage {
+  width: min(100vw, calc(100vh * 16 / 9));
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+canvas#pitch {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #173d2a;
+  border-radius: 6px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 217, 138, 0.18),
+    0 0 90px rgba(255, 184, 77, 0.10);
+  cursor: crosshair;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas#pitch:focus-visible {
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.62),
+    0 0 0 3px var(--lantern),
+    0 0 90px rgba(255, 184, 77, 0.22);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px 14px;
+}
+
+.toolbar button {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+.toolbar button:hover {
+  background: var(--lantern);
+  color: #2a1a05;
+}
+
+.toolbar button:active {
+  transform: translateY(1px);
+}
+
+.toolbar button:focus-visible {
+  outline: 3px solid var(--lantern-soft);
+  outline-offset: 2px;
+}
+
+.toolbar-note {
+  color: var(--ink-dim);
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.noscript {
+  text-align: center;
+  color: var(--lantern-soft);
+  font-weight: 700;
+  padding: 18px;
+}
+
+@media (max-width: 720px) {
+  .toolbar-note {
+    display: none;
+  }
+
+  .toolbar {
+    justify-content: center;
+  }
+
+  canvas#pitch {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar button {
+    transition: none;
+  }
+}
