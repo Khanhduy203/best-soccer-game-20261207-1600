@@ -155,3 +155,35 @@ canvas#pitch:focus-visible {
     transition: none;
   }
 }
+
+/* Lantern vignette: warm festival glow framing the pitch. */
+.stage {
+  position: relative;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 34% 26% at 6% 0%, rgba(255, 184, 77, 0.20), transparent 70%),
+    radial-gradient(ellipse 34% 26% at 94% 0%, rgba(255, 150, 64, 0.18), transparent 70%),
+    radial-gradient(ellipse 120% 105% at 50% 42%, transparent 62%, rgba(4, 18, 12, 0.34) 100%);
+  animation: lantern-breathe 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes lantern-breathe {
+  from { opacity: 0.82; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage::after {
+    animation: none;
+  }
+}
